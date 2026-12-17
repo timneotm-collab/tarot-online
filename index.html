@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080612"><meta name="description" content="Спокойный инструмент саморефлексии на картах Райдера—Уайта—Смита.">
+  <title>Таро онлайн — гадание на картах</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div><div class="glow glow-left" aria-hidden="true"></div><div class="glow glow-right" aria-hidden="true"></div>
+  <header class="topbar"><button class="brand" type="button" data-home><span class="brand-moon">☾</span><span><b>ТАРО ОНЛАЙН</b><small>гадание на картах Райдера—Уайта—Смита</small></span></button><nav><button class="btn ghost" data-home>На главную</button><button class="btn ghost" data-open-form>Расклад</button></nav></header>
+  <main class="wrap">
+    <section class="view" id="home-view">
+      <div class="hero"><div><p class="kicker">78 карт · 9 раскладов · вдумчивое толкование</p><h1>Узнайте, что<br><em>говорят карты</em></h1><p class="lead">Классическая колода Райдера—Уайта—Смита и спокойный разбор каждой позиции. Без регистрации и обязательных внешних сервисов.</p><div class="actions"><button class="btn primary large" data-open-form>Начать гадание</button><button class="btn outline large" data-scroll-day>Карта дня</button></div><p class="note">Ваш вопрос остаётся в браузере. Расклад — инструмент для размышления, а не предопределённый прогноз.</p></div><div class="fan" aria-hidden="true"><div class="fan-moon">☾</div><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div></div>
+      <section class="panel day-panel" id="card-of-day"><div><p class="kicker">Символический ориентир</p><h2>Карта дня</h2><p class="muted">Одна карта на сегодняшний день — с коротким размышлением и советом.</p><button class="btn primary" id="day-button" type="button">Раскрыть карту дня</button></div><div class="day-result" id="day-result" aria-live="polite"><div class="card-back">✦</div><p class="muted" id="day-status">Нажмите, чтобы открыть карту</p></div></section>
+      <section class="panel"><p class="kicker">Ваш путь начинается с вопроса</p><h2>Выберите формат чтения</h2><p class="muted">Карта дня, быстрый ответ или подробный расклад — каждая позиция имеет своё значение.</p><button class="btn outline" data-open-form>Посмотреть расклады <span aria-hidden="true">→</span></button></section>
+    </section>
+    <section class="view" id="form-view" hidden>
+      <button class="backlink" data-home>← На главную</button><h1 class="page-title">Ваш расклад</h1><p class="muted">Сформулируйте вопрос и выберите расклад. Все данные обрабатываются локально в браузере.</p>
+      <form id="reading-form" class="form-card">
+        <fieldset><legend><span>1</span> Тема</legend><div id="theme-list" class="chips"></div></fieldset>
+        <fieldset><legend><span>2</span> Ваш вопрос</legend><textarea id="question" rows="3" maxlength="600" placeholder="Например: на что мне обратить внимание в ближайшие недели?"></textarea><div class="row between"><small class="muted">Вопрос можно оставить пустым.</small><small class="muted" id="counter">0 / 600</small></div><label class="check"><input id="reversed" type="checkbox"> Разрешить перевёрнутые карты</label></fieldset>
+        <fieldset><legend><span>3</span> Цель гадания</legend><select id="goal"></select></fieldset>
+        <fieldset><legend><span>4</span> Выберите расклад</legend><div id="spread-list" class="spread-list"></div></fieldset>
+        <div class="row between form-footer"><span id="spread-count" class="muted"></span><button id="draw-button" class="btn primary large" type="submit">Тасовать и раскрыть карты</button></div><p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+    <section class="view" id="reading-view" hidden>
+      <button class="backlink" data-open-form>← Другое гадание</button><p class="kicker">Ваш символический расклад</p><h1 class="page-title" id="reading-title"></h1><p class="muted" id="reading-question"></p>
+      <div class="reading-board" id="reading-board"></div>
+      <section class="panel interpretation" id="interpretation"><h2>Толкование расклада</h2><p class="summary" id="summary"></p><div id="position-readings" class="position-readings"></div><h3>Рекомендации</h3><ul id="advice-list"></ul><p class="disclaimer">Карты не предсказывают неизбежное. Используйте трактовку как повод рассмотреть ситуацию с другой стороны.</p><div class="row actions"><button class="btn outline" id="copy-button" type="button">Скопировать текст</button><button class="btn outline" type="button" onclick="window.print()">Сохранить в PDF</button></div><div class="followup"><label for="followup-input">Остался вопрос по раскладу?</label><div class="row"><input id="followup-input" maxlength="300" placeholder="Что стоит обдумать дальше?"><button class="btn primary" id="followup-button" type="button">Ответить</button></div><p id="followup-answer" class="muted" aria-live="polite"></p></div></section>
+    </section>
+  </main>
+  <footer class="footer"><p>Колода Rider—Waite—Smith, 1910 · Изображения: Wikimedia Commons, public domain.</p><p class="muted">Гадание — инструмент самопознания и рефлексии, а не замена решениям врача, юриста или финансового специалиста.</p></footer>
+</body></html>
